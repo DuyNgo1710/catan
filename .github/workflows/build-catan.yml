@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip Project
+        run: |
+          if [ -f CatanOfflineAndroid.zip ]; then
+            rm -rf CatanOfflineAndroid
+            unzip -o CatanOfflineAndroid.zip -d .
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
